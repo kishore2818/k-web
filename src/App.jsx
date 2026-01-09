@@ -1,22 +1,22 @@
-// // import React from "react";
-// // import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-// // import LoginPage from "./user/loginpage";
-// // import HomePage from "./user/homepage";
-// // import VerifiedViolations from "./user/verifiedviolations"; // 👈 import the new page
+// import React from "react";
+// import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+// import LoginPage from "./user/loginpage";
+// import HomePage from "./user/homepage";
+// import VerifiedViolations from "./user/verifiedviolations"; // 👈 import the new page
 
-// // function App() {
-// //   return (
-// //     <Router>
-// //       <Routes>
-// //         <Route path="/" element={<LoginPage />} />
-// //         <Route path="/home" element={<HomePage />} />
-// //         <Route path="/verified" element={<VerifiedViolations />} /> {/* ✅ new route */}
-// //       </Routes>
-// //     </Router>
-// //   );
-// // }
+// function App() {
+//   return (
+//     <Router>
+//       <Routes>
+//         <Route path="/" element={<LoginPage />} />
+//         <Route path="/home" element={<HomePage />} />
+//         <Route path="/verified" element={<VerifiedViolations />} /> {/* ✅ new route */}
+//       </Routes>
+//     </Router>
+//   );
+// }
 
-// // export default App;
+// export default App;
 
 
 
@@ -64,8 +64,8 @@ import React, { useState } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import HomePage from './pages/HomePage.jsx';
 import AboutPage from './pages/AboutPage.jsx';
-import ContactPage from './pages/ContactPage.jsx';
-import SettingsPage from './pages/SettingsPage.jsx';
+// import ContactPage from './pages/ContactPage.jsx';
+// import SettingsPage from './pages/SettingsPage.jsx';
 import AccountPage from './pages/AccountPage.jsx';
 import Photos from './dashboard/Photos.jsx';
 import Videos from './dashboard/videos.jsx';
@@ -100,7 +100,7 @@ function App() {
         </PrivateRoute>
       } />
 
-      <Route path="/contact" element={
+      {/* <Route path="/contact" element={
         <PrivateRoute isLoggedIn={isLoggedIn}>
           <ContactPage />
         </PrivateRoute>
@@ -110,7 +110,7 @@ function App() {
         <PrivateRoute isLoggedIn={isLoggedIn}>
           <SettingsPage />
         </PrivateRoute>
-      } />
+      } /> */}
 
       <Route path="/account" element={
         <PrivateRoute isLoggedIn={isLoggedIn}>
@@ -152,3 +152,7 @@ function App() {
 }
 
 export default App;
+
+
+
+

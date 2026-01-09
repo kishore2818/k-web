@@ -16,8 +16,8 @@ const Videos = () => {
 
   useEffect(() => {
     setLoading(true);
-    // fetch('http://localhost:5000/api/videos')
-            fetch('https://kaapaan-backend.onrender.com/api/google-drive-videos')
+    fetch('http://localhost:5000/api/videos')
+            // fetch('https://kaapaan-backend.onrender.com/api/google-drive-videos')
 
 
       .then((res) => res.json())
@@ -69,8 +69,8 @@ const Videos = () => {
   };
 
   const fetchRelatedPhotos = (videoName) => {
-    // fetch(`http://localhost:5000/api/photos?videoName=${videoName}`)
-    fetch(`https://kaapaan-backend.onrender.com/api/photos?videoName=${videoName}`)
+    fetch(`http://localhost:5000/api/photos?videoName=${videoName}`)
+    // fetch(`https://kaapaan-backend.onrender.com/api/photos?videoName=${videoName}`)
 
       .then((res) => res.json())
       .then((data) => {
@@ -90,7 +90,7 @@ const Videos = () => {
 
       <DashboardLayout>
         <div
-          className="min-h-screen bg-cover bg-center p-6"
+          className="min-h-screen p-6 ml-[210px] px-6 py-10"
           style={{ backgroundImage: `url('/bg-.jpg')` }}
         >
           <div className="max-w-7xl mx-auto">

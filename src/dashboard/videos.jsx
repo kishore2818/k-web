@@ -50,49 +50,53 @@ const VerifiedByStats = () => {
   const [loading, setLoading] = useState(true);
   const theme = useTheme();
 
-const fetchStats = async () => {
-  try {
-    const officerIds = ['police_001', 'police_002', 'police_003', 'police_004', 'police_005'];
-    const promises = officerIds.map(async (id) => {
-      const response = await axios.get(`https://kaapaan-backend.onrender.com/api/violations/verified?officerId=${id}`);
-      return {
-        _id: id,
-        count: response.data.length,
-        name: id.replace('_', ' ').toUpperCase(),
-      };
-    });
-
-    const results = await Promise.all(promises);
-    setStats(results);
-  } catch (error) {
-    console.error('Error fetching verification stats:', error);
-  } finally {
-    setLoading(false);
-  }
-};
 
 
+// const fetchStats = async () => {
+//   try {
+//     const officerIds = ['police_001', 'police_002', 'police_003', 'police_004', 'police_005'];
+//     const promises = officerIds.map(async (id) => {
+//       const response = await axios.get(`https://kaapaan-backend.onrender.com/api/violations/verified?officerId=${id}`);
+//       return {
+//         _id: id,
+//         count: response.data.length,
+//         name: id.replace('_', ' ').toUpperCase(),
+//       };
+//     });
 
-  // const fetchStats = async () => {
-  //   try {
-  //     const res = await axios.get('http://localhost:5000/api/violations/verified-by');
-  //           // const res = await axios.get('https://kaapaan-backend.onrender.com/api/violations/verified-by');
+//     const results = await Promise.all(promises);
+//     setStats(results);
+//   } catch (error) {
+//     console.error('Error fetching verification stats:', error);
+//   } finally {
+//     setLoading(false);
+//   }
+// };
 
-  //     // Filter to only include police_001 to police_005 and remove unknown IDs
-  //     const filteredStats = res.data.filter(officer => 
-  //       officer._id && officer._id.match(/^police_00[1-5]$/)
-  //     ).map(officer => ({
-  //       ...officer,
-  //       name: officer._id.replace('_', ' ').toUpperCase()
-  //     }));
-  //     setStats(filteredStats);
-  //   } catch (error) {
-  //     console.error('Error fetching verification stats:', error);
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // };
 
+
+  const fetchStats = async () => {
+    try {
+      // const res = await axios.get('http://localhost:5000/api/violations/verified-by');
+            const res = await axios.get('https://kaapaan-backend.onrender.com/api/violations/verified-by');
+
+      // Filter to only include police_001 to police_005 and remove unknown IDs
+      const filteredStats = res.data.filter(officer => 
+        officer._id && officer._id.match(/^police_00[1-5]$/)
+      ).map(officer => ({
+        ...officer,
+        name: officer._id.replace('_', ' ').toUpperCase()
+      }));
+      setStats(filteredStats);
+    } catch (error) {
+      console.error('Error fetching verification stats:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+
+  
   useEffect(() => {
     fetchStats();
   }, []);
@@ -112,7 +116,7 @@ const fetchStats = async () => {
 
       <DashboardLayout>
         <div
-          className="min-h-screen bg-cover bg-center p-6"
+          className="min-h-screen p-6 ml-[210px] px-6 py-10"
           style={{ backgroundImage: `url('/bg-.jpg')` }}
         >
           <div className="max-w-7xl mx-auto">

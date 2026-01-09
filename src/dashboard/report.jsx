@@ -1198,7 +1198,9 @@ const TrafficViolationDashboard = () => {
   const fetchData = async () => {
     try {
       setIsLoading(true);
-      const response = await fetch('https://kaapaan-backend.onrender.com/api/violations/all');
+      // const response = await fetch('https://kaapaan-backend.onrender.com/api/violations/all');
+            const response = await fetch('http://localhost:5000/api/violations/all');
+
       const data = await response.json();
 
       if (response.ok) {
@@ -1348,7 +1350,9 @@ const TrafficViolationDashboard = () => {
       setIsDeleting(true);
       setDeletingId(imageId);
       
-      const deleteResponse = await fetch('https://kaapaan-backend.onrender.com/api/violations/delete', {
+      // const deleteResponse = await fetch('https://kaapaan-backend.onrender.com/api/violations/delete', {
+            const deleteResponse = await fetch('http://localhost:5000/api/violations/delete', {
+
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
@@ -1702,7 +1706,7 @@ const TrafficViolationDashboard = () => {
     <>
       <Navbar />
       <DashboardLayout>
-        <div className="min-h-screen w-full bg-gray-50 p-4 md:p-6">
+        <div className="min-h-screen p-6 ml-[210px] px-6 py-10">
           <div className="max-w-7xl mx-auto">
             {/* Header Section */}
             <motion.header 

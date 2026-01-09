@@ -2409,7 +2409,7 @@ const TrafficViolationDashboard = () => {
     <>
       <Navbar />
       <DashboardLayout>
-        <div className="min-h-screen w-full bg-gray-50 p-6">
+        <div className="min-h-screen p-6 ml-[210px] px-6 py-10">
           <div className="max-w-7xl mx-auto">
             <motion.header 
               className="mb-8 text-center" 

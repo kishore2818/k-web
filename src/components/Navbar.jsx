@@ -195,6 +195,7 @@ const Navbar = () => {
 
           {/* Account Icon (always visible) */}
           <Link to="/account" className="text-gray-200 hover:text-red-500">
+          
             <User size={24} />
           </Link>
 
